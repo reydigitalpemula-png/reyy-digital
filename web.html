@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REYY DIGITAL — Katalog</title>
+<style>
+:root{
+  --bg:#050a18;
+  --glass:rgba(15,28,58,0.48);
+  --glass-strong:rgba(19,36,74,0.72);
+  --glass-input:rgba(6,13,29,0.58);
+  --line:rgba(147,197,253,0.2);
+  --line-strong:rgba(147,197,253,0.38);
+  --blue:#2563eb;
+  --cyan:#60a5fa;
+  --muted:#9fb3cf;
+  --white:#f8fafc;
+  --green:#34d399;
+  --red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37,99,235,0.38) 0, transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(56,189,248,0.26) 0, transparent 40%),
+    radial-gradient(circle at 75% 88%, rgba(29,78,216,0.32) 0, transparent 42%),
+    linear-gradient(145deg, #040814 0%, #09142c 52%, #060c1c 100%);
+  color:var(--white);
+  font:15px system-ui,-apple-system,Segoe UI,sans-serif;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  filter:blur(90px);
+  pointer-events:none;
+  z-index:0;
+}
+body::before{background:rgba(59,130,246,0.24);top:8%;left:-60px}
+body::after{background:rgba(14,165,233,0.2);bottom:6%;right:-60px}
+
+button,input,select,textarea{font:inherit}
+button{
+  cursor:pointer;
+  border:1px solid rgba(147,197,253,0.35);
+  border-radius:12px;
+  padding:11px 16px;
+  font-weight:700;
+  color:white;
+  background:linear-gradient(135deg, rgba(37,99,235,0.82), rgba(29,78,216,0.68));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(15,23,42,0.35);
+  transition:transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+button:hover{
+  background:linear-gradient(135deg, rgba(59,130,246,0.92), rgba(37,99,235,0.82));
+  border-color:rgba(191,219,254,0.55);
+  transform:translateY(-1px);
+  box-shadow:0 12px 26px rgba(37,99,235,0.28);
+}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.wrap{max-width:1150px;margin:auto;padding:22px;position:relative;z-index:1}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 20px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.28);
+}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}
+.brand span{color:var(--cyan)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.outline{
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--line);
+  color:#dbeafe;
+  box-shadow:none;
+}
+.outline:hover{background:rgba(255,255,255,0.12)}
+.danger{
+  background:rgba(190,24,93,0.28);
+  border:1px solid rgba(251,113,133,0.45);
+  color:#ffe4e6;
+}
+.danger:hover{background:rgba(225,29,72,0.42)}
+
+.hero{
+  margin:24px 0;
+  padding:36px;
+  border:1px solid var(--line-strong);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at top right, rgba(96,165,250,0.22), transparent 48%),
+    linear-gradient(135deg, rgba(23,46,92,0.62), rgba(11,22,48,0.52));
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 20px 45px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.tag{
+  display:inline-block;
+  background:rgba(37,99,235,0.28);
+  border:1px solid rgba(147,197,253,0.3);
+  color:#bfdbfe;
+  padding:6px 11px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.8px;
+  backdrop-filter:blur(8px);
+}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:14px 0}
+.hero p{color:#cbd5e1;max-width:650px;line-height:1.6}
+
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.search{width:min(100%,330px)}
+
+.cat-chips{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.chip{
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  color:#cfe2ff;
+  background:rgba(15,28,58,0.45);
+  border:1px solid rgba(147,197,253,0.2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition:all .2s ease;
+}
+.chip:hover{
+  background:rgba(37,99,235,0.24);
+  border-color:rgba(147,197,253,0.45);
+  transform:translateY(-1px);
+}
+.chip.active{
+  color:#ffffff;
+  background:linear-gradient(135deg, rgba(59,130,246,0.75), rgba(37,99,235,0.58));
+  border-color:rgba(191,219,254,0.65);
+  box-shadow:0 10px 24px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+input,select,textarea{
+  width:100%;
+  background:var(--glass-input);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  color:white;
+  padding:12px 14px;
+  border-radius:12px;
+  outline:none;
+  transition:border-color .2s ease, background .2s ease;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(147,197,253,0.65);
+  background:rgba(10,20,44,0.75);
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px;margin:18px 0 35px}
+.product,.panel,.stat{
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.product{transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease}
+.product:hover{
+  transform:translateY(-4px);
+  border-color:var(--line-strong);
+  box-shadow:0 20px 42px rgba(0,0,0,0.38);
+}
+.product img{width:100%;height:155px;object-fit:cover;background:rgba(20,35,61,0.5)}
+.placeholder{
+  height:155px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg, rgba(37,99,235,0.28), rgba(11,22,48,0.45));
+  font-size:42px;
+  border-bottom:1px solid rgba(147,197,253,0.12);
+}
+.pbody{padding:16px}
+.pbody h3{margin:8px 0}
+.price{font-size:19px;font-weight:900;color:#93c5fd}
+.stock{font-size:11px;color:var(--green)}
+.sold{color:var(--red)}
+.panel{padding:22px;margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:18px}
+.stat strong{display:block;font-size:27px;margin-top:6px;color:#eff6ff}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:12px;color:#cbd5e1;margin:0 0 6px}
+.field.full{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:8px}
+.check input{width:auto}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:8px 11px;font-size:12px}
+.hidden{display:none!important}
+.login{max-width:420px;margin:8vh auto}
+.login h2{margin-top:0}
+.notice{
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(190,24,93,0.22);
+  border:1px solid rgba(251,113,133,0.35);
+  color:#fecdd3;
+  margin:12px 0;
+  font-size:13px;
+}
+.toast{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:var(--glass-strong);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line-strong);
+  padding:13px 18px;
+  border-radius:14px;
+  box-shadow:0 14px 35px rgba(0,0,0,0.45);
+  z-index:20;
+}
+.footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+
+@media(max-width:650px){
+  .wrap{padding:14px}
+  .stats{grid-template-columns:1fr 1fr}
+  .formgrid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .hero{padding:24px}
+  .top{align-items:flex-start}
+  .top .row{justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="brand">REYY <span>DIGITAL</span></div>
+    <div class="small muted">Your Digital Marketplace</div>
+  </div>
+  <div class="row">
+    <button class="outline" id="homeBtn">Katalog</button>
+    <button id="adminBtn" class="hidden">Admin OWNER</button>
+  </div>
+</header>
+
+<main id="storeView">
+  <section class="hero">
+    <span class="tag">PROMO SPESIAL</span>
+    <h1>Akun Premium, Akun Game & Item Game Instan</h1>
+    <p>Temukan produk digital pilihanmu. Lihat katalog, cek ketersediaan, lalu pesan langsung melalui WhatsApp.</p>
+    <button onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Katalog</button>
+  </section>
+  <div class="row between">
+    <div><h2>Katalog Produk</h2><div class="muted small">Pilih produk yang kamu cari</div></div>
+    <input class="search" id="search" placeholder="Cari nama produk...">
+  </div>
+
+  <div class="cat-chips" id="categoryChips" role="group" aria-label="Filter kategori produk">
+    <button type="button" class="chip active" data-cat="">Semua kategori</button>
+    <button type="button" class="chip" data-cat="Aplikasi Premium">Aplikasi Premium</button>
+    <button type="button" class="chip" data-cat="Akun Game">Akun Game</button>
+    <button type="button" class="chip" data-cat="Item Game">Item Game</button>
+    <button type="button" class="chip" data-cat="Lainnya">Lainnya</button>
+  </div>
+
+  <section id="catalog" class="grid"></section>
+</main>
+
+<main id="loginView" class="panel login hidden">
+  <span class="tag">AREA PEMILIK</span>
+  <h2>Login OWNER</h2>
+  <p class="muted small">Dashboard hanya untuk pemilik toko.</p>
+  <div class="notice">Akses terbatas untuk pemilik toko. Masukkan email dan password pemilik dengan benar.</div>
+  <div class="field" style="margin:12px 0"><label>Email OWNER</label><input id="ownerEmail" type="email" autocomplete="off" placeholder=""></div>
+  <div class="field" style="margin:12px 0"><label>Password</label><input id="ownerPassword" type="password" autocomplete="new-password" placeholder=""></div>
+  <button id="demoLogin" style="width:100%">Masuk</button>
+  <button class="outline" id="backStore" style="width:100%;margin-top:10px">Kembali ke Katalog</button>
+</main>
+
+<main id="adminView" class="hidden">
+  <div class="row between" style="margin:25px 0">
+    <div><span class="tag">ROLE: OWNER</span><h2>Admin Dashboard</h2><div class="muted small">Kelola produk dan katalog REYY DIGITAL</div></div>
+    <div class="row"><button class="outline" id="viewStore">Lihat Toko</button><button class="danger" id="logout">Keluar</button></div>
+  </div>
+  <section class="stats">
+    <div class="stat"><span class="muted small">Jumlah Produk</span><strong id="total">0</strong></div>
+    <div class="stat"><span class="muted small">Produk Tersedia</span><strong id="available">0</strong></div>
+    <div class="stat"><span class="muted small">Stok Habis</span><strong id="empty">0</strong></div>
+    <div class="stat"><span class="muted small">Total Unit Stok</span><strong id="units">0</strong></div>
+  </section>
+  <section class="panel">
+    <h3 id="formTitle">＋ Tambah Produk Baru</h3>
+    <form id="productForm" class="formgrid">
+      <div class="field"><label>Nama Produk</label><input id="pName" required placeholder="Contoh: Akun MLBB Mythic"></div>
+      <div class="field"><label>Kategori</label><select id="pCategory"><option>Aplikasi Premium</option><option>Akun Game</option><option>Item Game</option><option>Lainnya</option></select></div>
+      <div class="field"><label>Harga (Rp)</label><input id="pPrice" type="number" min="0" required placeholder="50000"></div>
+      <div class="field"><label>Stok</label><input id="pStock" type="number" min="0" value="10" required></div>
+      <div class="field full"><label>URL Foto Produk (opsional)</label><input id="pImage" type="url" placeholder="https://..."></div>
+      <div class="field full"><label>Deskripsi</label><textarea id="pDescription" rows="3" placeholder="Deskripsi produk..."></textarea></div>
+      <label class="check field full"><input id="pBest" type="checkbox"> Tandai sebagai produk terlaris</label>
+      <div class="field full row"><button id="saveProduct">Simpan Produk</button><button type="button" class="outline hidden" id="cancelEdit">Batal Edit</button></div>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="row between"><h3>Daftar Produk</h3><span class="muted small">Edit atau hapus produk</span></div>
+    <div id="adminProducts"></div>
+  </section>
+  <section class="panel">
+    <h3>Pengaturan Toko</h3>
+    <div class="formgrid">
+      <div class="field"><label>Nama Toko</label><input id="storeName" value="REYY DIGITAL"></div>
+      <div class="field"><label>Nomor WhatsApp (format internasional)</label><input id="whatsapp" value="6285147059530"></div>
+      <div class="field full"><label>Judul Banner</label><input id="promoTitle" value="Akun Premium, Akun Game & Item Game Instan"></div>
+      <div class="field full"><button id="saveSettings">Simpan Pengaturan</button></div>
+    </div>
+  </section>
+</main>
+<div class="footer">REYY DIGITAL · Katalog produk digital</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const OWNER_KEY='reyy_owner_access';
+const OWNER_EMAIL='ariandoryo00@gmail.com';
+const OWNER_PASS='reysayangcipii';
+let selectedCategory='';
+
+function isOwnerEnabled(){
+  return localStorage.getItem(OWNER_KEY)==='1' || window.location.hash==='#owner';
+}
+function syncOwnerButton(){
+  if(window.location.hash==='#owner'){
+    localStorage.setItem(OWNER_KEY,'1');
+  }
+  $('adminBtn').classList.toggle('hidden', !isOwnerEnabled());
+}
+window.enableOwnerAccess=function(){
+  localStorage.setItem(OWNER_KEY,'1');
+  syncOwnerButton();
+  toast('Akses tombol Admin OWNER diaktifkan di browser ini.');
+};
+window.disableOwnerAccess=function(){
+  localStorage.removeItem(OWNER_KEY);
+  syncOwnerButton();
+  toast('Akses tombol Admin OWNER disembunyikan.');
+};
+
+let products=JSON.parse(localStorage.getItem('nexus_products')||'null')||[
+  {id:1,name:'Akun Mobile Legends',category:'Akun Game',price:50000,stock:5,description:'Contoh produk akun game. Detail dapat diubah melalui dashboard.',image:'',best:true},
+  {id:2,name:'Aplikasi Premium',category:'Aplikasi Premium',price:25000,stock:12,description:'Contoh produk aplikasi premium.',image:'',best:false},
+  {id:3,name:'Item Game',category:'Item Game',price:15000,stock:0,description:'Contoh item game.',image:'',best:false}
+];
+let editing=null;
+
+function persist(){localStorage.setItem('reyy_products',JSON.stringify(products))}
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(window._t);window._t=setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function show(which){
+  if((which==='loginView'||which==='adminView') && !isOwnerEnabled()){
+    which='storeView';
+  }
+  ['storeView','loginView','adminView'].forEach(x=>$(x).classList.toggle('hidden',x!==which));
+}
+function renderStore(){
+  let q=$('search').value.toLowerCase(),cat=selectedCategory;
+  let list=products.filter(p=>(p.name.toLowerCase().includes(q)||p.description.toLowerCase().includes(q))&&(!cat||p.category===cat));
+  $('catalog').innerHTML=list.length?list.map(p=>`<article class="product">${p.image?`<img src="${esc(p.image)}" alt="">`:'<div class="placeholder">✦</div>'}<div class="pbody"><span class="tag">${esc(p.category)}</span><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><p class="muted small">${esc(p.description)}</p><div class="${p.stock?'stock':'stock sold'}">${p.stock?'Stok tersedia: '+p.stock:'Stok habis'}</div><button style="width:100%;margin-top:12px" ${p.stock?'':'disabled'} onclick="buy(${p.id})">Pesan via WhatsApp</button></div></article>`).join(''):'<p class="muted">Produk tidak ditemukan.</p>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buy(id){
+  let p=products.find(x=>x.id===id),num=$('whatsapp').value.replace(/\D/g,'');
+  if(!num){toast('Atur nomor WhatsApp di dashboard terlebih dahulu.');return}
+  let msg=encodeURIComponent(`Halo, saya ingin memesan ${p.name} (${money(p.price)}). Apakah masih tersedia?`);
+  window.open(`https://wa.me/${num}?text=${msg}`,'_blank');
+}
+function renderAdmin(){
+  let available=products.filter(p=>p.stock>0).length;
+  $('total').textContent=products.length;
+  $('available').textContent=available;
+  $('empty').textContent=products.length-available;
+  $('units').textContent=products.reduce((a,p)=>a+Number(p.stock),0);
+  $('adminProducts').innerHTML=products.map(p=>`<div class="row between" style="padding:13px 0;border-bottom:1px solid rgba(147,197,253,0.14)"><div><b>${esc(p.name)}</b><div class="muted small">${esc(p.category)} · ${money(p.price)} · Stok ${p.stock}</div></div><div class="actions"><button class="outline" onclick="editProduct(${p.id})">Edit</button><button class="danger" onclick="deleteProduct(${p.id})">Hapus</button></div></div>`).join('')||'<p class="muted">Belum ada produk.</p>';
+  renderStore();
+}
+function resetForm(){$('productForm').reset();$('pStock').value=10;editing=null;$('formTitle').textContent='＋ Tambah Produk Baru';$('saveProduct').textContent='Simpan Produk';$('cancelEdit').classList.add('hidden')}
+$('productForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let p={id:editing??Date.now(),name:$('pName').value.trim(),category:$('pCategory').value,price:Number($('pPrice').value),stock:Number($('pStock').value),image:$('pImage').value.trim(),description:$('pDescription').value.trim(),best:$('pBest').checked};
+  if(editing!==null)products=products.map(x=>x.id===editing?p:x);
+  else products.unshift(p);
+  persist();resetForm();renderAdmin();toast('Produk berhasil disimpan.');
+});
+function editProduct(id){let p=products.find(x=>x.id===id);editing=id;$('pName').value=p.name;$('pCategory').value=p.category;$('pPrice').value=p.price;$('pStock').value=p.stock;$('pImage').value=p.image;$('pDescription').value=p.description;$('pBest').checked=p.best;$('formTitle').textContent='Edit Produk';$('saveProduct').textContent='Simpan Perubahan';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteProduct(id){if(!confirm('Hapus produk ini dari katalog?'))return;products=products.filter(p=>p.id!==id);persist();renderAdmin();toast('Produk dihapus.')}
+$('cancelEdit').onclick=resetForm;
+$('search').oninput=renderStore;
+$('categoryChips').addEventListener('click',e=>{
+  const btn=e.target.closest('.chip');
+  if(!btn)return;
+  selectedCategory=btn.dataset.cat||'';
+  document.querySelectorAll('#categoryChips .chip').forEach(c=>c.classList.toggle('active',c===btn));
+  renderStore();
+});
+$('adminBtn').onclick=()=>show('loginView');
+$('homeBtn').onclick=()=>show('storeView');
+$('backStore').onclick=()=>show('storeView');
+$('viewStore').onclick=()=>{show('storeView');renderStore()};
+$('demoLogin').onclick=()=>{
+  const em=$('ownerEmail').value.trim();
+  const pw=$('ownerPassword').value;
+  if(!em||!pw){toast('Isi email dan password terlebih dahulu.');return}
+  if(em.toLowerCase()!==OWNER_EMAIL.toLowerCase()||pw!==OWNER_PASS){
+    toast('Email atau password salah.');
+    return;
+  }
+  $('ownerPassword').value='';
+  show('adminView');
+  renderAdmin();
+};
+$('logout').onclick=()=>{
+  $('ownerEmail').value='';
+  $('ownerPassword').value='';
+  show('storeView');
+};
+$('saveSettings').onclick=()=>{
+  let n=$('storeName').value.trim();
+  document.querySelector('.brand').innerHTML=esc(n).replace(' ',' <span>')+'</span>';
+  document.querySelector('.hero h1').textContent=$('promoTitle').value;
+  localStorage.setItem('Reyy_whatsapp',$('whatsapp').value);
+  toast('Pengaturan demo tersimpan.');
+};
+$('whatsapp').value=localStorage.getItem('Reyy_whatsapp')||'6285147059530';
+window.addEventListener('hashchange', syncOwnerButton);
+syncOwnerButton();
+renderStore();
+</script>
+</body>
+</html>
